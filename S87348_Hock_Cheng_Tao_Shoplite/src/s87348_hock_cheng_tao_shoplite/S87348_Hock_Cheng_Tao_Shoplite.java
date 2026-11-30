@@ -13,9 +13,6 @@ import java.util.*;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 public class S87348_Hock_Cheng_Tao_Shoplite {
 
      // CONSTANT AND ARRAY DECLARATIONS
@@ -50,7 +47,6 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
     static String[] memberID = new String[MAX_MEMBERS];
     static String[] memberName = new String[MAX_MEMBERS];
     static String[] memberPhone = new String[MAX_MEMBERS];
-    static String[] memberRegisterDate = new String[MAX_MEMBERS];
     static int memberCount = 0;
 
     static String[] cartProductID = new String[MAX_PRODUCTS];
@@ -96,7 +92,8 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             System.out.println("8. Process Purchase ");
             System.out.println("9. Display Sales History ");
             System.out.println("0. Exit ");
-
+            
+            System.out.print("Please enter your choice: ");
             choice = Integer.parseInt(input.nextLine());
 
             switch (choice) {
@@ -182,7 +179,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             return;
         }
 
-        System.out.println("Enter the ID number of the new product: ");
+        System.out.print("Enter the ID number of the new product: ");
         String newProductID = input.nextLine();
         newProductID = newProductID.trim().toUpperCase();
 
@@ -200,10 +197,10 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
 
         System.out.print("Enter the name of the new product (All lowercase): ");
         String newProductName = input.nextLine();
-//        System.out.println("Categories: BEVERAGES, SNACKS, PERSONAL_CARE, HOUSEHOLD");
-//        System.out.println("Enter the category of the new product: ");
-//        String newProductCategory = input.nextLine().toUpperCase();
-        System.out.print("Enter the price of the new product: RM");
+        System.out.println("Categories: BEVERAGES, SNACKS, PERSONAL_CARE, HOUSEHOLD");
+        System.out.print("Enter the category of the new product: ");
+        String newProductCategory = input.nextLine().toUpperCase();
+        System.out.print("Enter the price of the new product: RM ");
         double newProductPrice = Double.parseDouble(input.nextLine());
         System.out.print("Enter the stock quantity of the new product: ");
         int newProductStock = Integer.parseInt(input.nextLine());
@@ -224,7 +221,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
         }
 
         productCount += 1;
-        System.out.println("Product registered successfully");
+        System.out.println("Product registered successfully\n");
     }
 
     static boolean ValidateProductInfo(String newProductName, double newProductPrice,
@@ -480,14 +477,12 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             }
         }
 
-        String newRegisterDate = LocalDate.now().toString();
-
         memberID[memberCount] = newMemberID;
         memberName[memberCount] = newMemberName;
         memberPhone[memberCount] = newMemberPhone;
-        memberRegisterDate[memberCount] = newRegisterDate;
 
-        memberCount++;
+        memberCount += 1;
+        
         System.out.println("Member registered successfully");
     }
 
@@ -498,42 +493,37 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             return;
         }
 
-        int memberPosition = 0;
+        int memberPosition;
 
         System.out.println("1. Search by Member ID");
         System.out.println("2. Search by Member Name");
         System.out.println("3. Search by Member Phone");
 
         int searchMemberMethod = Integer.parseInt(input.nextLine());
+        
+        switch(searchMemberMethod){
 
-        if (searchMemberMethod == 1) {
+        case 1: {
             System.out.println("Enter the ID of member: ");
             String searchMemberID = input.nextLine();
             searchMemberID = searchMemberID.trim();
 
             memberPosition = CheckExistMemberByID(searchMemberID);
-            for (int i = 0; i <= memberCount - 1; i++) {
-                if (memberID[i].equals(searchMemberID)) {
-                    memberPosition = i;
-                    break;
-                }
-            }
 
             if (memberPosition != 0) {
                 System.out.println("Member ID: " + memberID[memberPosition]);
                 System.out.println("Member Name: " + memberName[memberPosition]);
                 System.out.println("Member Phone: " + memberPhone[memberPosition]);
-                System.out.println("Date Registered: " + memberRegisterDate[memberPosition]);
             } else {
                 System.out.println("Error: No member found with the entered Member ID.");
             }
 
-        } else if (searchMemberMethod == 2) {
+        } case 2: {
             System.out.println("Enter the name of member: ");
             String searchMemberName = input.nextLine();
             searchMemberName = searchMemberName.trim();
 
-            if (searchMemberName.equals("")) {
+            if (searchMemberName.isEmpty()) {
                 System.out.println("Error: Search name cannot be empty.");
                 return;
             }
@@ -545,7 +535,6 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
                     System.out.println("Member ID: " + memberID[i]);
                     System.out.println("Member Name: " + memberName[i]);
                     System.out.println("Member Phone: " + memberPhone[i]);
-                    System.out.println("Date Registered: " + memberRegisterDate[i]);
 
                     matchCount++;
                 }
@@ -555,11 +544,11 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
                 System.out.println("Member name not found.");
             }
 
-        } else if (searchMemberMethod == 3) {
+        } case 3: {
             System.out.println("Enter the phone of member (without hyphen '-'): ");
             String searchMemberPhone = input.nextLine();
             searchMemberPhone = searchMemberPhone.trim();
-            if (searchMemberPhone.equals("")) {
+            if (searchMemberPhone.isEmpty()) {
                 System.out.println("Error: Search phone number cannot be empty.");
                 return;
             }
@@ -571,7 +560,6 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
                     System.out.println("Member ID: " + memberID[i]);
                     System.out.println("Member Name: " + memberName[i]);
                     System.out.println("Member Phone: " + memberPhone[i]);
-                    System.out.println("Date Registered: " + memberRegisterDate[i]);
 
                     matchCount++;
                 }
@@ -581,9 +569,11 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
                 System.out.println("Member phone not found.");
             }
 
-        } else {
+        } default: {
             System.out.println("Invalid search option.");
         }
+    }
+        
     }
 
     // MAIN FEATURE 7: MEMBER DISPLAY
@@ -597,7 +587,6 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             System.out.println("Member ID: " + memberID[i]);
             System.out.println("Member Name: " + memberName[i]);
             System.out.println("Member Phone: " + memberPhone[i]);
-            System.out.println("Date Registered: " + memberRegisterDate[i]);
         }
     }
 
@@ -639,27 +628,34 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             System.out.println("5. Cancel purchase");
 
             int purchaseMenuOption = Integer.parseInt(input.nextLine());
-
-            if (purchaseMenuOption == 1) {
+            
+            switch(purchaseMenuOption){
+            
+            case 1:{
                 AddProduct();
-
-            } else if (purchaseMenuOption == 2) {
+            }
+            
+            case 2:{
                 ModifyQuantity();
-
-            } else if (purchaseMenuOption == 3) {
+            } 
+            
+            case 3:{
                 RemoveProduct();
-
-            } else if (purchaseMenuOption == 4) {
+            }
+            
+            case 4:{
                 checkoutOption = true;
                 CheckoutAndGenerateReceipt();
                 break;
-
-            } else if (purchaseMenuOption == 5) {
+            }
+            
+            case 5:{
                 cancelPurchaseOption = true;
                 System.out.println("Purchase cancelled successfully. ");
                 break;
+            }
 
-            } else {
+            default:
                 System.out.println("Error: Invalid menu selection. ");
             }
         } while (checkoutOption == false && cancelPurchaseOption == false);
@@ -671,7 +667,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             return;
         }
 
-        System.out.println("Enter Product ID to add to cart:");
+        System.out.print("Enter Product ID to add to cart:");
         String selectedProductID = input.nextLine();
         selectedProductID = selectedProductID.trim();
 
@@ -715,7 +711,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
 
             cartProductID[cartCount] = selectedProductID;
             cartPaidQuantity[cartCount] = updatedPaidQuantity;
-            cartCount++;
+            cartCount += 1;
         } else {
             cartPaidQuantity[cartPosition] = updatedPaidQuantity;
         }
@@ -726,7 +722,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
     }
 
     static void ModifyQuantity() {
-        System.out.println("Enter Product ID to modify:");
+        System.out.print("Enter Product ID to modify:");
         String selectedProductID = input.nextLine();
         selectedProductID = selectedProductID.trim();
 
@@ -853,44 +849,37 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
         for (int i = 0; i <= cartCount - 1; i++) {
             int productIndex = FindProductID(cartProductID[i]);
             double lineTotal = cartPaidQuantity[i] * productPrice[productIndex];
-            subtotal = subtotal + lineTotal;
+            subtotal += lineTotal;
         }
 
         double discountAmount;
         if (isMember == true) {
-            discountAmount = Math.round(subtotal * MEMBER_DISCOUNT_RATE * 100.0) / 100.0;
+            discountAmount = subtotal * MEMBER_DISCOUNT_RATE; 
         } else {
             discountAmount = 0.00;
         }
 
-        double taxableAmount = Math.round((subtotal - discountAmount) * 100.0) / 100.0;
-        double taxAmount = Math.round(taxableAmount * TAX_RATE * 100.0) / 100.0;
-        double finalTotal = Math.round((taxableAmount + taxAmount) * 100.0) / 100.0;
-
-        LocalDateTime currentDateTime = LocalDateTime.now();
-        String currentSalesID = "A" + currentDateTime.format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"))
-                + String.format("%03d", salesCount + 1);
-        String currentSalesDateTime = currentDateTime.toString();
+        double taxableAmount = subtotal - discountAmount;
+        double taxAmount = taxableAmount * TAX_RATE;
+        double finalTotal = taxableAmount + taxAmount;
+        
+        String currentSalesID = "A" + String.format("%04d", salesCount + 1);
         String receiptFileName = "Receipt_" + currentSalesID + ".txt";
 
         if (WriteReceiptFile(receiptFileName, currentSalesID, currentMemberID,
-                currentSalesDateTime, subtotal, discountAmount,
-                taxAmount, finalTotal) == false) {
+                subtotal, discountAmount, taxAmount, finalTotal) == false) {
             System.out.println("Error: Receipt file could not be created. Sale was not completed.");
             return false;
         }
 
         salesID[salesCount] = currentSalesID;
         salesMemberID[salesCount] = currentMemberID;
-        salesDateTime[salesCount] = currentSalesDateTime;
         salesSubtotal[salesCount] = subtotal;
         salesDiscount[salesCount] = discountAmount;
         salesTax[salesCount] = taxAmount;
         salesTotal[salesCount] = finalTotal;
         salesItemCount[salesCount] = cartCount;
 
-        // Store one sales-detail record for each cart product. All detail arrays
-        // use the same detail position. The Sales ID links each line to its header.
         for (int i = 0; i <= cartCount - 1; i++) {
             int productIndex = FindProductID(cartProductID[i]);
             int freeQuantity = CalculateFreeQuantity(productIndex, cartPaidQuantity[i]);
@@ -925,14 +914,12 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
     }
 
     static boolean WriteReceiptFile(String fileName, String transactionID,
-            String transactionMemberID, String transactionDateTime,
-            double subtotal, double discountAmount, double taxAmount, double finalTotal) {
+            String transactionMemberID, double subtotal, double discountAmount, double taxAmount, double finalTotal) {
         try (PrintWriter receiptFile = new PrintWriter(new FileWriter(fileName))) {
             receiptFile.println("================ SHOPLITE RECEIPT ================");
             receiptFile.println("Sales ID: " + transactionID);
-            receiptFile.println("Date/Time: " + transactionDateTime);
 
-            if (transactionMemberID.equals("")) {
+            if (transactionMemberID.isEmpty()) {
                 receiptFile.println("Member ID: Walk-in Customer");
             } else {
                 receiptFile.println("Member ID: " + transactionMemberID);
