@@ -77,6 +77,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
     static Scanner input = new Scanner(System.in);
 
     public static void main(String[] args) {
+        
         int choice;
 
         do {
@@ -176,9 +177,10 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
     static void RegisterProduct() {
         if (productCount >= MAX_PRODUCTS) {
             System.out.println("Product storage is full");
-            return;
+            return; //Prohibit users to register products when it is full
         }
-
+        
+        //Prompt user to input product ID, with auto correction to uppercase
         System.out.print("Enter the ID number of the new product: ");
         String newProductID = input.nextLine();
         newProductID = newProductID.trim().toUpperCase();
@@ -187,7 +189,8 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             System.out.println("Product ID cannot be empty");
             return;
         }
-
+        
+        //Find whethere there is duplicated product ID
         int productIndex = FindProductID(newProductID);
 
         if (productIndex != -1) {
@@ -205,6 +208,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
         System.out.print("Enter the stock quantity of the new product: ");
         int newProductStock = Integer.parseInt(input.nextLine());
 
+        //Validate 
         if (ValidateProductInfo(newProductName, newProductPrice,
                 newProductCategory, newProductStock) == false) {
             return;
@@ -260,11 +264,11 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             System.out.println("Product ID: " + productID[i]);
             System.out.println("Product Name: " + productName[i]);
             System.out.println("Product Category: " + productCategory[i]);
-            System.out.println("Product Price: RM " + productPrice[i]);
-            System.out.println("Product Stock: " + productStock[i] + "unit(s)");
+            System.out.printf("Product Price: RM %.2f \n", productPrice[i]);
+            System.out.println("Product Stock: " + productStock[i] + " unit(s)");
 
             if (productStock[i] <= LOW_STOCK_THRESHOLD) {
-                System.out.println("WARNING: LOW STOCK");
+                System.out.println("WARNING: LOW STOCK\n");
             }
         }
     }
@@ -281,14 +285,15 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
         System.out.println("1. Search by Product ID");
         System.out.println("2. Search by Product Name");
         System.out.println("3. Search by Product Category");
-
+        
+        System.out.print("Enter the option: ");
         int searchProductMethod = Integer.parseInt(input.nextLine());
 
         switch (searchProductMethod) {
             case 1: {
             System.out.print("Enter the product ID: ");
             String searchProductID = input.nextLine();
-            searchProductID = searchProductID.trim();
+            searchProductID = searchProductID.trim().toUpperCase();
 
             for (int i = 0; i <= productCount - 1; i++) {
                 if (productID[i].equals(searchProductID)) {
@@ -297,17 +302,19 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
                 }
             }
 
-            if (productPosition != 0) {
+            if (productPosition != -1) {
                 System.out.println("Product ID: " + productID[productPosition]);
                 System.out.println("Product Name: " + productName[productPosition]);
                 System.out.println("Product Price: RM " + productPrice[productPosition]);
                 System.out.println("Product Category: " + productCategory[productPosition]);
-                System.out.println("Available Stock: " + productStock[productPosition] + "unit(s)");
+                System.out.println("Available Stock: " + productStock[productPosition] + " unit(s)");
+                break;
             } else {
                 System.out.println("Error: No product found with the entered Product ID.");
+                break;
             }
           } case 2: {
-            System.out.println("Enter the product name: ");
+            System.out.print("Enter the product name: ");
             String searchText = input.nextLine();
             searchText = searchText.trim().toLowerCase();
             if (searchText.isEmpty()) {
@@ -323,21 +330,25 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
                     System.out.println("Product Name: " + productName[i]);
                     System.out.println("Product Price: RM " + productPrice[i]);
                     System.out.println("Product Category: " + productCategory[i]);
-                    System.out.println("Available Stock: " + productStock[i] + "unit(s)");
+                    System.out.println("Available Stock: " + productStock[i] + " unit(s)");
 
                     matchCount++;
+                
                 }
             }
 
             if (matchCount == 0) {
                 System.out.println("No product found in the entered name.");
             }
+            
+            break;
 
           } case 3: {
+            System.out.print("Enter the product category: ");
             String searchProductCategory = input.nextLine();
             searchProductCategory = searchProductCategory.trim().toUpperCase();
             if (IsValidCategory(searchProductCategory) == false) {
-                System.out.println("Error: Invalid product category.");
+                System.out.print("Error: Invalid product category.");
                 return;
             }
 
@@ -352,11 +363,14 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
                     System.out.println("Available Stock: " + productStock[i] + "unit(s)");
 
                     matchCount++;
+                    
+                    break;
                 }
             }
 
             if (matchCount == 0) {
                 System.out.println("No product found in the entered category.");
+                break;
             }
 
             } default: {
@@ -375,7 +389,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
 
         int productPosition = 0;
 
-        System.out.println("Enter Product ID to restock: ");
+        System.out.print("Enter Product ID to restock: ");
         String searchProductID = input.nextLine();
         searchProductID = searchProductID.trim();
 
@@ -388,7 +402,6 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
         for (int i = 0; i <= productCount - 1; i++) {
             if (productID[i].equals(searchProductID)) {
                 productPosition = i;
-                break;
             }
         }
 
