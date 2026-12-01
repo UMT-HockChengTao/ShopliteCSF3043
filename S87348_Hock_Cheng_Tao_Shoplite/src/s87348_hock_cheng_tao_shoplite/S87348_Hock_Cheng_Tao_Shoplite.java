@@ -81,7 +81,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
         int choice;
 
         do {
-            System.out.println("--------------------------SHOPLITE--------------------------");
+            System.out.println("\n--------------------------SHOPLITE--------------------------");
             System.out.println("MAIN MENU");
             System.out.println("1. Register Product ");
             System.out.println("2. Display Product ");
@@ -190,7 +190,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             return;
         }
         
-        //Find whethere there is duplicated product ID
+        //Find whether there is duplicated product ID
         int productIndex = FindProductID(newProductID);
 
         if (productIndex != -1) {
@@ -308,11 +308,12 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
                 System.out.println("Product Price: RM " + productPrice[productPosition]);
                 System.out.println("Product Category: " + productCategory[productPosition]);
                 System.out.println("Available Stock: " + productStock[productPosition] + " unit(s)");
-                break;
             } else {
                 System.out.println("Error: No product found with the entered Product ID.");
-                break;
             }
+            
+            break;
+            
           } case 2: {
             System.out.print("Enter the product name: ");
             String searchText = input.nextLine();
@@ -363,15 +364,14 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
                     System.out.println("Available Stock: " + productStock[i] + "unit(s)");
 
                     matchCount++;
-                    
-                    break;
                 }
             }
 
             if (matchCount == 0) {
                 System.out.println("No product found in the entered category.");
-                break;
-            }
+            } 
+            
+            break;
 
             } default: {
             System.out.println("Invalid search option.");
@@ -387,7 +387,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             return;
         }
 
-        int productPosition = 0;
+        //int productPosition = 0;
 
         System.out.print("Enter Product ID to restock: ");
         String searchProductID = input.nextLine();
@@ -399,16 +399,16 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             return;
         }
 
-        for (int i = 0; i <= productCount - 1; i++) {
-            if (productID[i].equals(searchProductID)) {
-                productPosition = i;
-            }
-        }
-
-        if (productPosition != 0) {
-            System.out.println("Product ID: " + productID[productPosition]);
-            System.out.println("Product Name: " + productName[productPosition]);
-            System.out.println("Current Stock: " + productStock[productPosition] + " unit(s)");
+//        for (int i = 0; i <= productCount - 1; i++) {
+//            if (productID[i].equals(searchProductID)) {
+//                productPosition = i;
+//            }
+//        }
+//
+//        if (productPosition > 0) {
+            System.out.println("Product ID: " + productID[productIndex]);
+            System.out.println("Product Name: " + productName[productIndex]);
+            System.out.println("Current Stock: " + productStock[productIndex] + " unit(s)");
 
             System.out.print("Enter additional stock quantity: ");
             int additionalQuantity = Integer.parseInt(input.nextLine());
@@ -418,18 +418,18 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
                 return;
             }
 
-            productStock[productPosition] += additionalQuantity;
+            productStock[productIndex] += additionalQuantity;
 
             System.out.println("Stock updated successfully!");
-            System.out.println("Product ID: " + productID[productPosition]);
-            System.out.println("Product Name: " + productName[productPosition]);
+            System.out.println("Product ID: " + productID[productIndex]);
+            System.out.println("Product Name: " + productName[productIndex]);
             System.out.println("Additional Quantity: +" + additionalQuantity + " unit(s)");
-            System.out.println("Updated Stock Quantity: " + productStock[productPosition] + " unit(s)");
+            System.out.println("Updated Stock Quantity: " + productStock[productIndex] + " unit(s)");
 
-            if (productStock[productPosition] <= LOW_STOCK_THRESHOLD) {
+            if (productStock[productIndex] <= LOW_STOCK_THRESHOLD) {
                 System.out.println("WARNING: LOW STOCK");
             }
-        }
+        
     }
 
     // MAIN FEATURE 5: MEMBER REGISTRATION
@@ -449,7 +449,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             return;
         }
 
-        System.out.println("Enter the new member ID: ");
+        System.out.print("Enter the new member ID: ");
         String newMemberID = input.nextLine();
         newMemberID = newMemberID.trim();
 
@@ -465,7 +465,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             return;
         }
 
-        System.out.println("Enter the new member's name : ");
+        System.out.print("Enter the new member's name : ");
         String newMemberName = input.nextLine();
         newMemberName = newMemberName.trim();
 
@@ -474,7 +474,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             return;
         }
 
-        System.out.println("Enter the new member's phone (digits only) : ");
+        System.out.print("Enter the new member's phone (digits only) : ");
         String newMemberPhone = input.nextLine();
         newMemberPhone = newMemberPhone.trim();
 
@@ -511,28 +511,32 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
         System.out.println("1. Search by Member ID");
         System.out.println("2. Search by Member Name");
         System.out.println("3. Search by Member Phone");
-
+        
+        System.out.print("Enter the option: ");
         int searchMemberMethod = Integer.parseInt(input.nextLine());
         
         switch(searchMemberMethod){
 
         case 1: {
-            System.out.println("Enter the ID of member: ");
+            System.out.print("Enter the ID of member: ");
             String searchMemberID = input.nextLine();
             searchMemberID = searchMemberID.trim();
 
             memberPosition = CheckExistMemberByID(searchMemberID);
 
-            if (memberPosition != 0) {
+            if (memberPosition != 1) {
                 System.out.println("Member ID: " + memberID[memberPosition]);
                 System.out.println("Member Name: " + memberName[memberPosition]);
                 System.out.println("Member Phone: " + memberPhone[memberPosition]);
+                System.out.println("\n");
+                break;
             } else {
                 System.out.println("Error: No member found with the entered Member ID.");
             }
+            break;
 
         } case 2: {
-            System.out.println("Enter the name of member: ");
+            System.out.print("Enter the name of member: ");
             String searchMemberName = input.nextLine();
             searchMemberName = searchMemberName.trim();
 
@@ -548,6 +552,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
                     System.out.println("Member ID: " + memberID[i]);
                     System.out.println("Member Name: " + memberName[i]);
                     System.out.println("Member Phone: " + memberPhone[i]);
+                    System.out.println("\n");
 
                     matchCount++;
                 }
@@ -556,9 +561,10 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             if (matchCount == 0) {
                 System.out.println("Member name not found.");
             }
+            break;
 
         } case 3: {
-            System.out.println("Enter the phone of member (without hyphen '-'): ");
+            System.out.print("Enter the phone of member (without hyphen '-'): ");
             String searchMemberPhone = input.nextLine();
             searchMemberPhone = searchMemberPhone.trim();
             if (searchMemberPhone.isEmpty()) {
@@ -573,6 +579,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
                     System.out.println("Member ID: " + memberID[i]);
                     System.out.println("Member Name: " + memberName[i]);
                     System.out.println("Member Phone: " + memberPhone[i]);
+                    System.out.println("\n");
 
                     matchCount++;
                 }
@@ -581,6 +588,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             if (matchCount == 0) {
                 System.out.println("Member phone not found.");
             }
+            break;
 
         } default: {
             System.out.println("Invalid search option.");
@@ -600,6 +608,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             System.out.println("Member ID: " + memberID[i]);
             System.out.println("Member Name: " + memberName[i]);
             System.out.println("Member Phone: " + memberPhone[i]);
+            System.out.println("\n");
         }
     }
 
@@ -646,14 +655,17 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             
             case 1:{
                 AddProduct();
+                break;
             }
             
             case 2:{
                 ModifyQuantity();
+                break;
             } 
             
             case 3:{
                 RemoveProduct();
+                break;
             }
             
             case 4:{
