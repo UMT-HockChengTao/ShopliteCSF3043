@@ -4,10 +4,13 @@
  */
 package s87348_hock_cheng_tao_shoplite;
 
-/**
- *
- * @author User
- */
+/***********************************************
+ *Author: Hock Cheng Tao
+ * Matrics Number: S87348
+ * Program Name: .java
+ * Modified Date:
+ * Version: 1.0
+ ***********************************************/
 
 import java.util.*;
 import java.io.FileWriter;
@@ -16,9 +19,11 @@ import java.io.PrintWriter;
 public class S87348_Hock_Cheng_Tao_Shoplite {
 
      // CONSTANT AND ARRAY DECLARATIONS
+    static final int P1 = 8;
+    static final int P2 = 4;
     static final String PROMO_CATEGORY = "BEVERAGES";
-    static final double MEMBER_DISCOUNT_RATE = 0.13;
-    static final int BUY_X_FREE_1 = 3;
+    static final double MEMBER_DISCOUNT_RATE = (5 + P1) / 100.0;
+    static final int BUY_X_FREE_1 = 2 + (P2 % 3);
     static final double TAX_RATE = 0.10;
 
     static final int MAX_PRODUCTS = 50;
@@ -94,7 +99,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             System.out.println("9. Display Sales History ");
             System.out.println("0. Exit ");
             
-            System.out.print("Please enter your choice: ");
+            System.out.print("Please enter your option: ");
             choice = Integer.parseInt(input.nextLine());
 
             switch (choice) {
@@ -157,10 +162,11 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
 
         return false;
     }
-
-    static String StandardizeProductCategory(String inputCategory) {
+    
+    //The return datatype is various, so Object is used
+    static Object StandardizeProductCategory(String inputCategory) {
         String standardizedCategory = inputCategory.trim().toUpperCase();
-
+            
         if (standardizedCategory.equals(CATEGORY_1)) {
             return CATEGORY_1;
         } else if (standardizedCategory.equals(CATEGORY_2)) {
@@ -170,7 +176,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
         } else if (standardizedCategory.equals(CATEGORY_4)) {
             return CATEGORY_4;
         } else
-            return;
+            return false;
     }
 
     // MAIN FEATURE 1: PRODUCT REGISTRATION AND VALIDATE PRODUCT INFORMATION
@@ -266,6 +272,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             System.out.println("Product Category: " + productCategory[i]);
             System.out.printf("Product Price: RM %.2f \n", productPrice[i]);
             System.out.println("Product Stock: " + productStock[i] + " unit(s)");
+            System.out.print("\n");
 
             if (productStock[i] <= LOW_STOCK_THRESHOLD) {
                 System.out.println("WARNING: LOW STOCK\n");
@@ -332,6 +339,8 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
                     System.out.println("Product Price: RM " + productPrice[i]);
                     System.out.println("Product Category: " + productCategory[i]);
                     System.out.println("Available Stock: " + productStock[i] + " unit(s)");
+                    
+                    System.out.print("\n");
 
                     matchCount++;
                 
@@ -353,7 +362,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
                 return;
             }
 
-            String standardizedSearchCategory = StandardizeProductCategory(searchProductCategory);
+            Object standardizedSearchCategory = StandardizeProductCategory(searchProductCategory);
             int matchCount = 0;
             for (int i = 0; i <= productCount - 1; i++) {
                 if (productCategory[i].equals(standardizedSearchCategory)) {
@@ -524,7 +533,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
 
             memberPosition = CheckExistMemberByID(searchMemberID);
 
-            if (memberPosition != 1) {
+            if (memberPosition != -1) {
                 System.out.println("Member ID: " + memberID[memberPosition]);
                 System.out.println("Member Name: " + memberName[memberPosition]);
                 System.out.println("Member Phone: " + memberPhone[memberPosition]);
@@ -649,6 +658,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             System.out.println("4. Proceed to checkout");
             System.out.println("5. Cancel purchase");
 
+            System.out.print("Please enter your option: ");
             int purchaseMenuOption = Integer.parseInt(input.nextLine());
             
             switch(purchaseMenuOption){
@@ -692,7 +702,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
             return;
         }
 
-        System.out.print("Enter Product ID to add to cart:");
+        System.out.print("Enter Product ID to add to cart: ");
         String selectedProductID = input.nextLine();
         selectedProductID = selectedProductID.trim();
 
@@ -704,6 +714,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
 
         System.out.println("Product Name: " + productName[productIndex]);
         System.out.println("Available Stock: " + productStock[productIndex]);
+        System.out.println("Product Category: " + productCategory[productIndex]);
         System.out.println("Enter paid purchase quantity:");
         int quantityToAdd = Integer.parseInt(input.nextLine());
 
@@ -747,7 +758,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
     }
 
     static void ModifyQuantity() {
-        System.out.print("Enter Product ID to modify:");
+        System.out.print("Enter Product ID to modify: ");
         String selectedProductID = input.nextLine();
         selectedProductID = selectedProductID.trim();
 
@@ -764,7 +775,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
         }
 
         System.out.println("Current Paid Quantity: " + cartPaidQuantity[cartPosition]);
-        System.out.println("Enter the new paid purchase quantity:");
+        System.out.print("Enter the new paid purchase quantity: ");
         int newPaidQuantity = Integer.parseInt(input.nextLine());
 
         if (newPaidQuantity <= 0) {
@@ -788,7 +799,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
     }
 
     static void RemoveProduct() {
-        System.out.println("Enter Product ID to remove from cart:");
+        System.out.print("Enter Product ID to remove from cart: ");
         String selectedProductID = input.nextLine();
         selectedProductID = selectedProductID.trim();
 
@@ -799,7 +810,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
         }
 
         System.out.println("Current Paid Quantity: " + cartPaidQuantity[cartPosition]);
-        System.out.println("Confirm removal? Enter 1 for Yes or 0 for No:");
+        System.out.print("Confirm removal? Enter 1 for Yes or 0 for No: ");
         int removeConfirmation = Integer.parseInt(input.nextLine());
 
         if (removeConfirmation == 1) {
@@ -849,7 +860,7 @@ public class S87348_Hock_Cheng_Tao_Shoplite {
         String currentMemberID = "";
         boolean isMember = false;
 
-        System.out.println("Is the customer a registered member? (1 / 0):");
+        System.out.print("Is the customer a registered member? (1 / 0): ");
         int membershipOption = Integer.parseInt(input.nextLine());
 
         if (membershipOption == 1) {

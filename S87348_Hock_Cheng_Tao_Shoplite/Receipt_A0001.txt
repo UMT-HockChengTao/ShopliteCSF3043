@@ -1,0 +1,14 @@
+================ SHOPLITE RECEIPT ================
+Sales ID: A0001
+Member ID: Walk-in Customer
+---------------------------------------------------
+Product | Unit Price | Paid Qty | Free Qty | Amount
+---------------------------------------------------
+Mineral water | RM 1.50 | 10 | 3 | RM 15.00
+---------------------------------------------------
+Subtotal: RM 15.00
+Member Discount: RM 0.00
+Tax (10%): RM 1.50
+TOTAL: RM 16.50
+===================================================
+Thank you for shopping with ShopLite!
